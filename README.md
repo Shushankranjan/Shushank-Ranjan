@@ -114,22 +114,18 @@ npm run dev      # starts on http://localhost:5173
 
 The frontend reads `VITE_API_BASE_URL`, `VITE_PORTFOLIO_ENV`, and
 `VITE_WEB3FORMS_ACCESS_KEY` at build time. Copy `frontend/.env.example` to an
-ignored local `.env` for development. The Web3Forms access key enables contact
-email delivery in every environment; set it in the local environment and in
-Vercel Preview and Production. It is a client-side key and is included in the
-frontend bundle, so do not put private credentials in `VITE_` variables. Local
-development defaults to `http://localhost:4000` if no API URL is set; built
-deployments have no localhost fallback.
+ignored local `.env` for development. Local development defaults to
+`http://localhost:4000` if no API URL is set; built deployments have no
+localhost fallback.
 
-| Environment | `VITE_PORTFOLIO_ENV` | `VITE_API_BASE_URL` | Analytics writes |
-| --- | --- | --- | --- |
-| Local development | `development` | `http://localhost:4000` | Enabled only for a local API |
-| Vercel Preview | `preview` | Unset with the current single-origin API; optionally an HTTPS API origin if CORS explicitly permits the preview origin | Disabled; stats use the offline fallback without an API URL |
-| Vercel Production | `production` | The production API's HTTPS origin | Enabled |
+The GitHub Pages workflow builds the production site. Add the deployed API's
+HTTPS origin as the GitHub Actions repository variable `VITE_API_BASE_URL`
+(Settings → Secrets and variables → Actions → Variables). The backend must be
+deployed separately with its PostgreSQL `DATABASE_URL`, and its `FRONTEND_URL`
+must match `https://shushankranjan.cloud` for browser requests to succeed. The
+workflow sets `VITE_PORTFOLIO_ENV=production`, enabling telemetry writes. The
+homepage refreshes its metrics every 30 seconds while connected.
 
-Set the environment variables separately in Vercel Preview and Production. A
-built deployment without `VITE_PORTFOLIO_ENV=production` is read-only for
-analytics. Contact email delivery uses the Web3Forms access key, independently
-of the portfolio API. The API's existing `FRONTEND_URL` must match the
-frontend origin for browser API requests. Do not put database credentials or
-other secrets in `VITE_` variables.
+The Web3Forms access key enables contact email delivery independently of the
+portfolio API. It is included in the frontend bundle, so do not put private
+credentials in `VITE_` variables.
