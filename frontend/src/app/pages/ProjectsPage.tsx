@@ -16,16 +16,16 @@ function ExternalLinks({ project }: { project: PortfolioProject }) {
 
 export function ProjectsPage() {
   useEffect(() => {
-    document.title = "Projects — Aryan Damai";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "Backend projects by Aryan Damai: email scheduling, project generation, secure snippet sharing, and glucose tracking.");
+    document.title = "Projects — Shushank Ranjan";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "Cloud & DevOps projects by Shushank Ranjan: AWS cost optimization, AI cloud architecture generation, log monitoring, and live telemetry infrastructure.");
   }, []);
   const [featured, ...rest] = projects;
   return <main id="main" className="projects-page">
     <section className="projects-hero container">
       <nav className="page-crumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
-      <span className="eyebrow"><span className="eyebrow-line" /> SELECTED ENGINEERING WORK</span>
-      <h1>Projects built from the <em>inside out.</em></h1>
-      <p>Systems shaped by real constraints: delayed work, secure access, useful data models, and clear failure states. Explore the implementation behind each idea.</p>
+      <span className="eyebrow"><span className="eyebrow-line" /> SELECTED CLOUD &amp; DEVOPS WORK</span>
+      <h1>Systems built to <em>observe and scale.</em></h1>
+      <p>Projects shaped by operational constraints: AWS FinOps visibility, containerized API orchestration, edge CDN delivery, and graceful degradation. Explore the architecture behind each build.</p>
     </section>
     <section className="container project-index" aria-labelledby="project-list-title">
       <div className="project-index-heading"><h2 id="project-list-title">All projects <span>04</span></h2><span>EXPLORE THE WORK</span></div>
@@ -39,9 +39,9 @@ export function ProjectsPage() {
           <div className="index-feature-actions"><Link className="button button-primary" to={`/projects/${featured.slug}`}>Explore case study <ArrowRight size={17} /></Link><ExternalLinks project={featured} /></div>
         </div>
         <div className="index-feature-visual" aria-hidden="true">
-          <div className="feature-visual-top">REACHINBOX / JOB LIFECYCLE <span>01</span></div>
-          <div className="feature-pipeline"><span>API</span><i /><span>POSTGRES</span><i /><span>BULLMQ</span><i /><span>WORKER</span></div>
-          <div className="feature-terminal"><span>$</span> schedule campaign<span className="terminal-cursor">_</span><small>DELAYED JOBS · SENDER LIMITS · DELIVERY STATE</small></div>
+          <div className="feature-visual-top">CLOUD COST OPTIMIZER / PIPELINE <span>01</span></div>
+          <div className="feature-pipeline"><span>AWS API</span><i /><span>METRICS</span><i /><span>ANALYZER</span><i /><span>GRAFANA</span></div>
+          <div className="feature-terminal"><span>$</span> aws ce get-cost-and-usage<span className="terminal-cursor">_</span><small>COST EXPLORER · IDLE DETECTION · BUDGET ALERTS</small></div>
         </div>
       </article>
       <div className="project-index-grid">

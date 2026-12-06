@@ -1,57 +1,56 @@
 const diagram = String.raw`
 ┌─────────────────────────────────┐
-│         React + Vite SPA        │
+│      React + Vite Edge SPA      │
 │   Tailwind · typed API client   │
 │   fetch with retry + fallback   │
 └────────────────┬────────────────┘
                  │  HTTPS / JSON
                  ▼
 ┌─────────────────────────────────┐
-│         Express REST API        │
-│  routes → controllers →         │
-│        services → queries       │
-│  rate limit · validation ·      │
-│  central error handler          │
+│     Express Telemetry API       │
+│  ingress → rate limit →         │
+│        service → db pool        │
+│  health · metrics · contact     │
 └────────────────┬────────────────┘
                  │  pg connection pool
                  ▼
 ┌─────────────────────────────────┐
 │            PostgreSQL           │
-│  contact messages · analytics   │
+│  contact messages · telemetry   │
 │  events (views/clicks/resumes)  │
 └─────────────────────────────────┘
 `;
 
 const decisions = [
   {
-    title: "Layered backend",
+    title: "Layered service boundary",
     detail:
-      "Routes only wire URLs, controllers handle HTTP, services hold logic, and query modules own SQL. Each layer has one job, so a change in one place doesn't ripple through the rest.",
+      "Routes only wire URLs, controllers handle HTTP, services hold logic, and query modules own SQL. Each layer has one job, keeping changes isolated.",
   },
   {
-    title: "Rate limiting",
+    title: "Ingress rate limiting",
     detail:
-      "The contact endpoint sits behind a sliding-window limiter keyed by client IP. Abusive traffic gets a clean 429 response instead of flooding the database.",
+      "The contact endpoint sits behind a sliding-window limiter keyed by client IP. Abusive traffic receives a clean 429 response instead of saturating the database pool.",
   },
   {
-    title: "Fire-and-forget analytics",
+    title: "Non-blocking telemetry",
     detail:
-      "Page views, project clicks, and resume downloads are tracked asynchronously. If the tracking call fails, the user never notices — analytics must never break the actual page.",
+      "Page views, project clicks, and resume downloads are recorded asynchronously. If a telemetry call fails, user navigation remains unaffected.",
   },
   {
     title: "Graceful degradation",
     detail:
-      "The API client retries failed requests after a short delay to absorb backend cold starts. If the API stays down, the stats panel falls back to an offline state instead of crashing the page.",
+      "The API client retries failed requests after a short delay to absorb cold starts. If the upstream API stays down, the telemetry panel switches to an offline state.",
   },
   {
     title: "Consistent error contract",
     detail:
-      "Every error funnels through one middleware that shapes it into the same JSON envelope, so the frontend handles failures in exactly one way.",
+      "Every error funnels through one middleware that shapes it into a single JSON envelope, keeping client recovery deterministic.",
   },
   {
-    title: "Validation at the edge",
+    title: "Edge payload validation",
     detail:
-      "Incoming payloads are validated before they reach business logic or SQL — bad input is rejected at the boundary, not deep inside the system.",
+      "Incoming payloads are validated before reaching business logic or SQL queries — malformed inputs are rejected at the boundary.",
   },
 ];
 
@@ -64,8 +63,8 @@ export function ArchitectureSection() {
         </h2>
 
         <p className="mb-10 max-w-2xl font-mono text-sm leading-7 text-gray-400">
-          This portfolio is itself a running system, not a static page. The stats
-          on the hero are live data flowing through the same stack described below.
+          This portfolio runs as an observable system, not a static page. The
+          metrics on the hero reflect live telemetry flowing through the stack below.
         </p>
 
         <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-start">

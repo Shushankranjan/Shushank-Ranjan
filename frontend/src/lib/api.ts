@@ -1,5 +1,11 @@
 import { fetchWithRetry } from "./fetchWithRetry";
-import { apiBaseUrl, contactDisabledMessage, writesEnabled } from "./runtimeConfig";
+import {
+  apiBaseUrl,
+  contactDisabledMessage,
+  contactFormEnabled,
+  web3FormsAccessKey,
+  writesEnabled,
+} from "./runtimeConfig";
 
 export class ContactSubmissionError extends Error {}
 
@@ -33,7 +39,32 @@ export interface PortfolioStats {
 }
 
 export async function submitContactForm(payload: ContactFormPayload) {
-  if (!writesEnabled || !apiBaseUrl) throw new ContactSubmissionError(contactDisabledMessage);
+  if (!contactFormEnabled) throw new ContactSubmissionError(contactDisabledMessage);
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_key: web3FormsAccessKey,
+        name: payload.name,
+        email: payload.email,
+        message: payload.message,
+        subject: `New portfolio message from ${payload.name}`,
+        from_name: "Shushank Ranjan Portfolio",
+      }),
+    });
+    if (!response.ok) throw new ContactSubmissionError(contactFailure);
+    const data = (await response.json()) as { success: boolean };
+    if (data.success !== true) throw new ContactSubmissionError(contactFailure);
+  } catch (error) {
+    if (error instanceof ContactSubmissionError) throw error;
+    throw new ContactSubmissionError(contactFailure);
+  }
+
+  if (!writesEnabled || !apiBaseUrl) {
+    return { ok: true, message: "Your message was sent successfully." };
+  }
 
   try {
     const response = await fetchWithRetry(`${apiBaseUrl}/api/contact`, {
@@ -41,18 +72,16 @@ export async function submitContactForm(payload: ContactFormPayload) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-
-    if (response.status === 429) throw new ContactSubmissionError("Too many messages right now. Please try again in a minute.");
-    if (response.status === 400) throw new ContactSubmissionError("Please check your name, email, and message, then try again.");
-    if (!response.ok) throw new ContactSubmissionError(contactFailure);
-
-    const data = (await response.json()) as ApiResponse;
-    if (data.ok !== true) throw new ContactSubmissionError(contactFailure);
-    return { ok: true, message: "Message sent successfully." };
-  } catch (error) {
-    if (error instanceof ContactSubmissionError) throw error;
-    throw new ContactSubmissionError(contactFailure);
+    const data = response.ok ? ((await response.json()) as ApiResponse) : null;
+    if (data?.ok === true) return { ok: true, message: "Your message was sent successfully." };
+  } catch {
+    // Email delivery has succeeded; report if optional portfolio logging is unavailable.
   }
+
+  return {
+    ok: true,
+    message: "Your email was sent, but portfolio message logging is unavailable.",
+  };
 }
 
 export async function trackPortfolioEvent(payload: PortfolioEventPayload) {

@@ -20,6 +20,7 @@ export interface ArchitectureEdge {
   fromOffset?: number;
   toOffset?: number;
   laneY?: number;
+  curved?: boolean;
   label?: string;
   labelAt?: { x: number; y: number };
 }

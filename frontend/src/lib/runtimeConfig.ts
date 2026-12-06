@@ -14,6 +14,8 @@ export const portfolioEnvironment: PortfolioEnvironment =
 
 const configuredApiUrl = import.meta.env.VITE_API_BASE_URL?.trim();
 const candidateApiUrl = configuredApiUrl || (import.meta.env.DEV ? "http://localhost:4000" : "");
+export const web3FormsAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
+export const contactFormEnabled = web3FormsAccessKey.length > 0;
 
 function resolveApiBaseUrl(): string | null {
   if (!candidateApiUrl) return null;
@@ -38,6 +40,4 @@ export const writesEnabled = apiBaseUrl !== null && (
   (portfolioEnvironment === "development" && localDevelopmentApi)
 );
 
-export const contactDisabledMessage = requestedEnvironment === "preview"
-  ? "Contact submissions are disabled in this preview. Please use the email link instead."
-  : "The contact form is temporarily unavailable. Please use the email link instead.";
+export const contactDisabledMessage = "The email form is not configured. Please use the email link instead.";

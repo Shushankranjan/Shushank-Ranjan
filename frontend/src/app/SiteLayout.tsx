@@ -50,7 +50,7 @@ export function SiteLayout() {
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header">
       <div className="header-inner container">
-        <Link className="brand" to="/" aria-label="Aryan Damai, home">AD<span>.</span><span className="brand-caption">ARYAN DAMAI <small>BACKEND ENGINEER</small></span></Link>
+        <Link className="brand" to="/" aria-label="Shushank Ranjan, home">SR<span>.</span><span className="brand-caption">SHUSHANK RANJAN <small>CLOUD &amp; DEVOPS</small></span></Link>
         <nav className={`site-nav ${menuOpen ? "open" : ""}`} aria-label="Primary navigation">
           <NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink>
           {sectionLinks.slice(0, 2).map((item) => <Link key={item.label} to={item.to} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
@@ -66,7 +66,7 @@ export function SiteLayout() {
       </div>
     </header>
     <div key={location.pathname} className="route-stage"><Outlet /></div>
-    <footer className="site-footer"><div className="container footer-inner"><span className="footer-brand">AD<span>.</span></span><p>Designed and built by Aryan Damai.</p><a href="#main">Back to top ↑</a></div></footer>
+    <footer className="site-footer"><div className="container footer-inner"><span className="footer-brand">SR<span>.</span></span><p>Designed and engineered by Shushank Ranjan.</p><a href="#main">Back to top ↑</a></div></footer>
     <ScrollRestoration />
   </div>;
 }

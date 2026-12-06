@@ -6,8 +6,8 @@ import { projects } from "../../data/projects";
 export function NotFoundPage({ unavailableProject }: { unavailableProject?: string }) {
   const project = projects.find((item) => item.slug === unavailableProject);
   useEffect(() => {
-    document.title = project ? `${project.name} case study — Aryan Damai` : "Page not found — Aryan Damai";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", project ? `${project.name} case study is in preparation. Explore its source code on GitHub.` : "Browse Aryan Damai's projects and backend engineering work.");
+    document.title = project ? `${project.name} case study — Shushank Ranjan` : "Page not found — Shushank Ranjan";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", project ? `${project.name} case study is in preparation. Explore its source code on GitHub.` : "Browse Shushank Ranjan's Cloud & DevOps projects and infrastructure work.");
   }, [project]);
   return <main id="main" className="not-found-page container">
     <span className="eyebrow"><span className="eyebrow-line" /> {project ? "CASE STUDY IN PREPARATION" : "404 / PAGE NOT FOUND"}</span>
