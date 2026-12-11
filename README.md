@@ -123,8 +123,12 @@ HTTPS origin as the GitHub Actions repository variable `VITE_API_BASE_URL`
 (Settings → Secrets and variables → Actions → Variables). The backend must be
 deployed separately with its PostgreSQL `DATABASE_URL`, and its `FRONTEND_URL`
 must match `https://shushankranjan.cloud` for browser requests to succeed. The
-workflow sets `VITE_PORTFOLIO_ENV=production`, enabling telemetry writes. The
-homepage refreshes its metrics every 30 seconds while connected.
+workflow sets `VITE_PORTFOLIO_ENV=production`, enabling telemetry writes. To
+enable contact email delivery, add the Web3Forms access key as the GitHub
+Actions repository variable `VITE_WEB3FORMS_ACCESS_KEY` in the same Variables
+section, then rerun the deployment workflow. Without this variable, the contact
+form stays disabled and directs visitors to the email link. The homepage
+refreshes its metrics every 30 seconds while connected.
 
 The Web3Forms access key enables contact email delivery independently of the
 portfolio API. It is included in the frontend bundle, so do not put private
